@@ -18,6 +18,7 @@ export interface Discord {
     activated: boolean
     registered: number
     startDate: string | null
+    drawDate: string | null
     endDate: string | null
     premioMinimo: number | null
     premioMaximo: number | null
@@ -63,6 +64,7 @@ export interface DiscordApi {
     activated: boolean
     registered: number
     start_date: string | null
+    draw_date: string | null
     end_date: string | null
     premio_minimo: number | null
     premio_maximo: number | null
