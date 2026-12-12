@@ -166,7 +166,7 @@
           </div>
 
           <div v-if="secretSanta.startDate">
-            <strong>Ínicio das Inscrições:</strong> {{ formattedSecretSantaStartDate }}
+            <strong>Início das inscrições:</strong> {{ formattedSecretSantaStartDate }}
           </div>
           <div v-else>
             Amigo Secreto Ativo, inscrições abertas em breve
@@ -206,64 +206,62 @@
         </template>
 
         <template #admin-actions>
-          <v-tooltip bottom v-if="isSuperUser">
-            <template #activator="{ on }">
-              <v-btn icon v-on="on" :to="{ name: 'amigo-secreto-users' }">
-                <v-icon>fas fa-list</v-icon>
-              </v-btn>
-            </template>
-            <span>Ver Inscritos</span>
-          </v-tooltip>
+          <div>
+            <v-tooltip bottom v-if="isSuperUser">
+              <template #activator="{ on }">
+                <v-btn icon v-on="on" :to="{ name: 'amigo-secreto-users' }">
+                  <v-icon>fas fa-list</v-icon>
+                </v-btn>
+              </template>
+              <span>Ver Inscritos</span>
+            </v-tooltip>
 
-          <v-tooltip bottom>
-            <template #activator="{ on }">
-              <v-btn
-                class="mb-2"
-                icon
-                fab
-                small
-                dark
-                v-on="on"
-                @click.stop="disableSecretSantaModal = true"
-              >
-                <v-icon>fas fa-times</v-icon>
-              </v-btn>
-            </template>
-            <span>Desabilitar</span>
-          </v-tooltip>
+            <v-tooltip bottom>
+              <template #activator="{ on }">
+                <v-btn
+                  class="mb-2"
+                  icon
+                  fab
+                  small
+                  dark
+                  v-on="on"
+                  @click.stop="disableSecretSantaModal = true"
+                >
+                  <v-icon>fas fa-times</v-icon>
+                </v-btn>
+              </template>
+              <span>Desabilitar</span>
+            </v-tooltip>
 
-          <v-dialog v-model="disableSecretSantaModal" max-width="500px">
-            <!-- Disable Secret Santa Modal -->
-            <ConfirmModal
-              title="Desabilitar Amigo Secreto"
-              description="Tem certeza que deseja deixar o Amigo Secreto do Discord inativo?"
-              v-model="disableSecretSantaModal"
-              @confirm="toggleSecretSantaStatus"
-              @close="disableSecretSantaModal = false"
-              :cancel-icon="false"
-            />
-          </v-dialog>
+            <v-dialog v-model="disableSecretSantaModal" max-width="500px">
+              <!-- Disable Secret Santa Modal -->
+              <ConfirmModal
+                title="Desabilitar Amigo Secreto"
+                description="Tem certeza que deseja deixar o Amigo Secreto do Discord inativo?"
+                v-model="disableSecretSantaModal"
+                @confirm="toggleSecretSantaStatus"
+                @close="disableSecretSantaModal = false"
+                :cancel-icon="false"
+              />
+            </v-dialog>
 
-          <!-- Edit Secret Santa Modal -->
-          <v-tooltip bottom>
-            <template #activator="{ on }">
-              <v-btn
-                icon
-                fab
-                small
-                dark
-                v-on="on"
-                @click.stop="editSecretSantaModal = true"
-              >
-                <v-icon>fas fa-edit</v-icon>
-              </v-btn>
-            </template>
-            <span>Editar</span>
-          </v-tooltip>
-
-          <v-dialog v-model="editSecretSantaModal" scrollable max-width="500">
-            <EditSecretSanta @close="editSecretSantaModal = false" @update="getSecretSantaStatus" />
-          </v-dialog>
+            <!-- Edit Secret Santa Modal -->
+            <v-tooltip bottom>
+              <template #activator="{ on }">
+                <v-btn
+                  icon
+                  fab
+                  small
+                  dark
+                  v-on="on"
+                  @click.stop="editSecretSantaModal = true"
+                >
+                  <v-icon>fas fa-edit</v-icon>
+                </v-btn>
+              </template>
+              <span>Editar</span>
+            </v-tooltip>
+          </div>
         </template>
       </StatusCard>
 
@@ -312,6 +310,9 @@
         </template>
       </StatusCard>
     </v-card-text>
+    <v-dialog v-model="editSecretSantaModal" scrollable max-width="500">
+      <EditSecretSanta v-if="editSecretSantaModal" @close="editSecretSantaModal = false" @update="getSecretSantaStatus" />
+    </v-dialog>
   </v-card>
 </template>
 
@@ -319,8 +320,7 @@
 import Vue from 'vue'
 import Component from 'vue-class-component'
 
-import {format} from 'date-fns'
-import {ptBR} from 'date-fns/locale'
+import { brasiliaInput } from './eventDates'
 
 import {Discord} from '@/types'
 import api from '@/api'
@@ -436,11 +436,8 @@ export default class DiscordStatus extends Vue {
     formatDate(date: string | null): string {
       if (!date) return 'N/A'
 
-      return format(
-        new Date(date),
-        'd \'de\' MMMM (HH:mm)',
-        { locale: ptBR }
-      )
+      const [day, time] = brasiliaInput(date).split('T')
+      return day.split('-').reverse().join('/') + ' às ' + time + ' (Brasília)'
     }
 
     get isAdmin() {
