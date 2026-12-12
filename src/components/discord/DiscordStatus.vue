@@ -172,6 +172,9 @@
             Amigo Secreto Ativo, inscrições abertas em breve
           </div>
 
+          <div v-if="secretSanta.drawDate">
+            <strong>Sorteio:</strong> {{ secretSanta.drawDate.split('-').reverse().join('/') }}
+          </div>
           <div v-if="secretSanta.endDate">
             <strong>Evento:</strong> {{ formattedSecretSantaEndDate }}
           </div>
