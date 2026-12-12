@@ -8,6 +8,7 @@
   },
   "license": "GPL-3.0-or-later",
   "private": true,
+  "engines": { "node": "22.x" },
   "scripts": {
     "dev": "vite",
     "build": "vite build --mode prod",

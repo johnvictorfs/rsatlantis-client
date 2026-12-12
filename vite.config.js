@@ -1,11 +1,9 @@
-import path from 'path'
+const path = require('path')
+const { defineConfig } = require('vite')
+const { createVuePlugin } = require('vite-plugin-vue2')
+const { default: ViteComponents, VuetifyResolver } = require('vite-plugin-components')
 
-import { defineConfig } from 'vite'
-import { createVuePlugin } from 'vite-plugin-vue2'
-import ViteComponents, { VuetifyResolver } from 'vite-plugin-components'
-import visualizer from 'rollup-plugin-visualizer'
-
-export default defineConfig({
+module.exports = defineConfig({
   plugins: [
     createVuePlugin(),
     ViteComponents({
