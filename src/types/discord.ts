@@ -19,6 +19,7 @@ export interface Discord {
     registered: number
     startDate: string | null
     drawDate: string | null
+    drawTime: string | null
     endDate: string | null
     premioMinimo: number | null
     premioMaximo: number | null
@@ -65,6 +66,7 @@ export interface DiscordApi {
     registered: number
     start_date: string | null
     draw_date: string | null
+    draw_time: string | null
     end_date: string | null
     premio_minimo: number | null
     premio_maximo: number | null
