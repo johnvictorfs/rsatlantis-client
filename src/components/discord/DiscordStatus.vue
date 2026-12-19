@@ -313,6 +313,7 @@
           Erro ao atualizar informações do Amigo Secreto
         </template>
       </StatusCard>
+      <ManageSecretSanta v-if="isAdmin && secretSanta" @update="getSecretSantaStatus" />
     </v-card-text>
     <v-dialog v-model="editSecretSantaModal" scrollable max-width="500">
       <EditSecretSanta v-if="editSecretSantaModal" @close="editSecretSantaModal = false" @update="getSecretSantaStatus" />
@@ -332,11 +333,12 @@ import api from '@/api'
 const StatusCard = () => import('@/components/StatusCard.vue')
 const ConfirmModal = () => import('@/components/ConfirmModal.vue')
 const ModalCard = () => import('@/components/ModalCard.vue')
+const ManageSecretSanta = () => import('@/components/discord/ManageSecretSanta.vue')
 const EditSecretSanta = () => import('@/components/discord/EditSecretSanta.vue')
 
 
 @Component({
-  components: { StatusCard, ConfirmModal, ModalCard, EditSecretSanta }
+  components: { StatusCard, ConfirmModal, ModalCard, EditSecretSanta, ManageSecretSanta }
 })
 export default class DiscordStatus extends Vue {
     raidsStatus: Discord['RaidsStatus'] | null = null
