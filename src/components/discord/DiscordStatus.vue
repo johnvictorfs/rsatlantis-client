@@ -174,6 +174,7 @@
 
           <div v-if="secretSanta.drawDate">
             <strong>Sorteio:</strong> {{ secretSanta.drawDate.split('-').reverse().join('/') }}
+            <span v-if="secretSanta.drawTime">às {{ secretSanta.drawTime.slice(0, 5) }} (Brasília)</span>
           </div>
           <div v-if="secretSanta.endDate">
             <strong>Evento:</strong> {{ formattedSecretSantaEndDate }}

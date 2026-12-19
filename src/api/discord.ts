@@ -121,6 +121,7 @@ class SecretSantaService extends Service {
     return {
       startDate: data.start_date,
       drawDate: data.draw_date,
+      drawTime: data.draw_time,
       endDate: data.end_date,
       activated: data.activated,
       registered: data.registered,
@@ -145,7 +146,7 @@ class SecretSantaService extends Service {
     await this.api.axios.post(this.baseURL + 'amigosecreto_status/toggle')
   }
 
-  public async updateDates(startDate: string, drawDate: string, endDate: string, premioMinimo: string): Promise<Discord['SecretSantaStatus']> {
+  public async updateDates(startDate: string, drawDate: string, drawTime: string, endDate: string, premioMinimo: string): Promise<Discord['SecretSantaStatus']> {
     /**
      * Update Discord's Secret Santa Start and End Dates
      */
@@ -155,6 +156,7 @@ class SecretSantaService extends Service {
       {
         start_date: startDate,
         draw_date: drawDate,
+        draw_time: drawTime,
         end_date: endDate,
         premio_minimo: Number.parseInt(premioMinimo)
       }
@@ -163,6 +165,7 @@ class SecretSantaService extends Service {
     return {
       startDate: data.start_date,
       drawDate: data.draw_date,
+      drawTime: data.draw_time,
       endDate: data.end_date,
       activated: data.activated,
       registered: data.registered,
