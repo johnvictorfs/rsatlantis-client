@@ -113,6 +113,14 @@ class RaidsService extends Service {
 class SecretSantaService extends Service {
   private readonly baseURL: string = import.meta.env.VITE_API_URL + '/atlantisbot/api/'
 
+  public async manage(action?: string, version?: string) {
+    const url = this.baseURL + 'amigosecreto_status/manage/'
+    const response = action
+      ? await this.api.axios.post(url, { action, version, confirm: action })
+      : await this.api.axios.get(url)
+    return response.data
+  }
+
   public async status(): Promise<Discord['SecretSantaStatus']> {
     /**
      * Get current status of Discord's Secret Santa
